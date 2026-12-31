@@ -13,33 +13,22 @@ const SASHI_CONFIG = {
   schedule: 'Lunes a Viernes · 9:00 – 17:00',
   instagramUrl: 'https://www.instagram.com/sashi.eventos/',
   facebookUrl: 'https://www.facebook.com/profile.php?id=61566386039326&locale=es_LA',
-  // Pega aquí tu ID de medición real de Google Analytics 4 (ej. 'G-ABC123DEF4')
+  // Etiqueta de Google activa en <head> (GTM-KFPM367R)
+  googleTagId: 'GTM-KFPM367R',
+  // Opcional: si deseas añadir un ID de medición directo G-... en el futuro
   gaMeasurementId: '',
 };
 
-/* Google Analytics 4 (se activa automáticamente cuando gaMeasurementId tiene un ID real G-...) */
-const isAnalyticsEnabled = () =>
-  typeof SASHI_CONFIG.gaMeasurementId === 'string' &&
-  /^G-[A-Z0-9]+$/i.test(SASHI_CONFIG.gaMeasurementId.trim());
-
+/* Google Analytics / Google Tag (usa la etiqueta única cargada en <head>) */
 const initAnalytics = () => {
-  if (!isAnalyticsEnabled()) return;
-  const id = SASHI_CONFIG.gaMeasurementId.trim();
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag() {
-    window.dataLayer.push(arguments);
-  };
-  window.gtag('js', new Date());
-  window.gtag('config', id, { send_page_view: true });
-
-  const s = document.createElement('script');
-  s.async = true;
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
-  document.head.appendChild(s);
+  const gId = (SASHI_CONFIG.gaMeasurementId || '').trim();
+  if (/^G-[A-Z0-9]+$/i.test(gId) && typeof window.gtag === 'function') {
+    window.gtag('config', gId, { send_page_view: true });
+  }
 };
 
 const trackEvent = (eventName, params = {}) => {
-  if (!isAnalyticsEnabled() || typeof window.gtag !== 'function') return;
+  if (typeof window.gtag !== 'function') return;
   window.gtag('event', eventName, params);
 };
 
