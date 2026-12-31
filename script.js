@@ -9,10 +9,41 @@ const SASHI_CONFIG = {
   whatsappDisplay: '+593 98 791 4068',
   whatsappDirectUrl: 'https://wa.me/message/IRU5TRRWJP7SH1',
   email: 'sashieventos@gmail.com',
+  formSubmitEndpoint: 'https://formsubmit.co/ajax/sashieventos@gmail.com',
   schedule: 'Lunes a Viernes · 9:00 – 17:00',
   instagramUrl: 'https://www.instagram.com/sashi.eventos/',
   facebookUrl: 'https://www.facebook.com/profile.php?id=61566386039326&locale=es_LA',
+  // Pega aquí tu ID de medición real de Google Analytics 4 (ej. 'G-ABC123DEF4')
+  gaMeasurementId: '',
 };
+
+/* Google Analytics 4 (se activa automáticamente cuando gaMeasurementId tiene un ID real G-...) */
+const isAnalyticsEnabled = () =>
+  typeof SASHI_CONFIG.gaMeasurementId === 'string' &&
+  /^G-[A-Z0-9]+$/i.test(SASHI_CONFIG.gaMeasurementId.trim());
+
+const initAnalytics = () => {
+  if (!isAnalyticsEnabled()) return;
+  const id = SASHI_CONFIG.gaMeasurementId.trim();
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() {
+    window.dataLayer.push(arguments);
+  };
+  window.gtag('js', new Date());
+  window.gtag('config', id, { send_page_view: true });
+
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+  document.head.appendChild(s);
+};
+
+const trackEvent = (eventName, params = {}) => {
+  if (!isAnalyticsEnabled() || typeof window.gtag !== 'function') return;
+  window.gtag('event', eventName, params);
+};
+
+initAnalytics();
 
 const SERVICE_INFO = {
   locales: {
@@ -65,16 +96,23 @@ document.addEventListener('DOMContentLoaded', () => {
   if (footerWa) {
     footerWa.href = SASHI_CONFIG.whatsappDirectUrl;
     footerWa.textContent = `WhatsApp: ${SASHI_CONFIG.whatsappDisplay}`;
+    footerWa.addEventListener('click', () => trackEvent('click_whatsapp', { source: 'footer' }));
   }
   if (footerSchedule) {
     footerSchedule.textContent = SASHI_CONFIG.schedule;
   }
   if (footerIg) {
     footerIg.href = SASHI_CONFIG.instagramUrl;
+    footerIg.addEventListener('click', () => trackEvent('click_social', { network: 'instagram' }));
   }
   if (footerFb) {
     footerFb.href = SASHI_CONFIG.facebookUrl;
+    footerFb.addEventListener('click', () => trackEvent('click_social', { network: 'facebook' }));
   }
+
+  document.querySelectorAll('a[href$="Bocaditos_Sashi.pdf"]').forEach((link) => {
+    link.addEventListener('click', () => trackEvent('download_catalog', { file_name: 'Bocaditos_Sashi.pdf' }));
+  });
 
   /* ------------------------------------------------------------------------
      1. ESTADO DEL HEADER AL HACER SCROLL
@@ -117,6 +155,10 @@ document.addEventListener('DOMContentLoaded', () => {
       setActiveNav('menu');
       window.scrollTo({ top: 0, behavior: 'instant' });
       history.replaceState(null, '', '#menu');
+      trackEvent('page_view', {
+        page_title: 'Menú y Catálogo Oficial — Sashi Eventos',
+        page_location: window.location.href,
+      });
     } else {
       menuView.hidden = true;
       homeView.hidden = false;
@@ -379,12 +421,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  const emailSendStatus = document.getElementById('emailSendStatus');
+
   const openQuoteModal = (pkgName = 'Todo Incluido') => {
     closeMobileNav();
     quoteForm.hidden = false;
     quoteSuccess.hidden = true;
     formError.hidden = true;
     setPackage(pkgName);
+    trackEvent('open_quote_modal', { package_name: pkgName });
     if (!quoteModal.open) quoteModal.showModal();
   };
 
@@ -393,6 +438,15 @@ document.addEventListener('DOMContentLoaded', () => {
       openQuoteModal(btn.dataset.package || 'Todo Incluido');
     });
   });
+
+  if (waRedirectBtn) {
+    waRedirectBtn.addEventListener('click', () => {
+      trackEvent('click_whatsapp', {
+        source: 'quote_confirmation',
+        package_name: selectedPkgInput.value || 'Por definir',
+      });
+    });
+  }
 
   pkgChips.forEach((chip) => {
     chip.addEventListener('click', () => setPackage(chip.dataset.selectPkg));
@@ -404,6 +458,13 @@ document.addEventListener('DOMContentLoaded', () => {
     formError.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
 
+  const setEmailStatus = (message, stateClass = '') => {
+    if (!emailSendStatus) return;
+    emailSendStatus.textContent = message;
+    emailSendStatus.classList.remove('is-sent', 'is-fallback');
+    if (stateClass) emailSendStatus.classList.add(stateClass);
+  };
+
   let lastSummary = '';
 
   quoteForm.addEventListener('submit', (e) => {
@@ -411,6 +472,9 @@ document.addEventListener('DOMContentLoaded', () => {
     formError.hidden = true;
 
     const data = new FormData(quoteForm);
+    // Protección silenciosa anti-spam (honeypot)
+    if ((data.get('_honey') || '').toString().trim() !== '') return;
+
     const paquete = (data.get('paquete') || '').toString().trim();
     const nombre = (data.get('nombre') || '').toString().trim();
     const whatsapp = (data.get('whatsapp') || '').toString().trim();
@@ -470,12 +534,74 @@ document.addEventListener('DOMContentLoaded', () => {
     const encoded = encodeURIComponent(lastSummary);
     waRedirectBtn.href = `https://wa.me/${SASHI_CONFIG.whatsappNumber}?text=${encoded}`;
 
-    const subject = encodeURIComponent(`Cotización ${paquete} — ${tipoEvento} (${fechaEvento})`);
-    emailRedirectBtn.href = `mailto:${SASHI_CONFIG.email}?subject=${subject}&body=${encoded}`;
+    const rawSubject = `Cotización ${paquete} — ${tipoEvento} (${fechaEvento})`;
+    emailRedirectBtn.href = `mailto:${SASHI_CONFIG.email}?subject=${encodeURIComponent(rawSubject)}&body=${encoded}`;
 
+    // Mostrar confirmación inmediatamente para no bloquear WhatsApp en móviles
+    setEmailStatus(`Enviando copia automática a ${SASHI_CONFIG.email}…`);
     quoteForm.hidden = true;
     quoteSuccess.hidden = false;
     quoteModal.querySelector('.modal-scroll').scrollTop = 0;
+
+    // Evento de conversión estándar para Google Analytics 4 / Google Ads (sin datos personales)
+    trackEvent('generate_lead', {
+      package_name: paquete,
+      event_type: tipoEvento,
+      budget_range: presupuesto,
+      guest_count: Number(invitados) || undefined,
+      event_location: lugar,
+    });
+
+    // Envío automático al correo sashieventos@gmail.com mediante FormSubmit (gratis, sin backend)
+    if (SASHI_CONFIG.formSubmitEndpoint) {
+      const payload = {
+        _subject: rawSubject,
+        _template: 'table',
+        _captcha: 'false',
+        _replyto: correo,
+        Paquete: paquete,
+        'Tipo de evento': tipoEvento,
+        Fecha: fechaEvento,
+        'Invitados estimados': invitados,
+        'Lugar / Sector': lugar,
+        'Presupuesto estimado': presupuesto,
+        Nombre: nombre,
+        WhatsApp: whatsapp,
+        Correo: correo,
+      };
+      if (paquete === 'Todo Incluido') {
+        payload['Estilo / Temática'] = estilo || 'No especificado';
+        payload['¿Requiere alquiler de local?'] = requiereLocal;
+        payload['¿Requiere decoración de ambiente?'] = requiereDecoracion;
+      }
+      if (comentarios) payload['Requerimientos adicionales'] = comentarios;
+
+      fetch(SASHI_CONFIG.formSubmitEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+        keepalive: true,
+      })
+        .then(async (res) => {
+          let body = {};
+          try {
+            body = await res.json();
+          } catch {
+            body = {};
+          }
+          if (res.ok && body.success !== 'false' && body.success !== false) {
+            setEmailStatus(`✓ Copia enviada automáticamente a ${SASHI_CONFIG.email}. Ahora toca el botón de WhatsApp para respuesta inmediata.`, 'is-sent');
+          } else {
+            setEmailStatus(`No pudimos confirmar el envío automático al correo. Usa «Abrir WhatsApp» o «Enviar por Correo (respaldo)».`, 'is-fallback');
+          }
+        })
+        .catch(() => {
+          setEmailStatus(`No pudimos conectar con el servicio de correo. Usa «Abrir WhatsApp» o «Enviar por Correo (respaldo)».`, 'is-fallback');
+        });
+    }
   });
 
   copySummaryBtn.addEventListener('click', async () => {

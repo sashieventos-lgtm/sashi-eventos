@@ -895,14 +895,16 @@
           <textarea id="comentarios" name="comentarios" placeholder="Indícanos si necesitas DJ, Maestro de Ceremonias, tipo de buffet, horario estimado o algún detalle clave..."></textarea>
         </div>
 
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
+
         <div class="form-error" id="formError" role="alert" hidden></div>
 
         <div class="form-actions">
-          <button type="submit" class="btn btn--champagne btn--full">
-            Continuar a WhatsApp &amp; Confirmar
+          <button type="submit" class="btn btn--champagne btn--full" id="quoteSubmitBtn">
+            Enviar Reserva (Correo + WhatsApp)
           </button>
           <p class="form-hint">
-            Al confirmar se generará el resumen formal de tu cotización listo para enviar por WhatsApp o correo.
+            Enviamos una copia automática a nuestro correo y preparamos tu mensaje directo por WhatsApp.
           </p>
         </div>
       </form>
@@ -913,21 +915,26 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20 6L9 17l-5-5" />
           </svg>
-          Solicitud lista para enviar
+          Solicitud registrada
         </span>
         <p style="font-size: 0.92rem; color: var(--ink-light-muted);">
-          Hemos estructurado los datos de tu evento para que nuestro equipo te
-          atienda de inmediato con una propuesta real.
+          Hemos estructurado los datos de tu evento. Ahora toca el botón de
+          abajo para abrir WhatsApp con tu reserva ya escrita y agilizar la
+          atención.
+        </p>
+
+        <p class="email-status" id="emailSendStatus" role="status" aria-live="polite">
+          Enviando copia automática al correo de Sashi Eventos…
         </p>
 
         <pre class="summary-box" id="quoteSummaryText"></pre>
 
         <div class="success-actions">
           <a id="waRedirectBtn" href="#" target="_blank" rel="noopener" class="btn btn--champagne btn--wide">
-            Enviar por WhatsApp ahora
+            Abrir WhatsApp y Enviar ahora
           </a>
           <a id="emailRedirectBtn" href="#" class="btn btn--ghost">
-            Enviar por Correo
+            Enviar por Correo (respaldo)
           </a>
           <button type="button" id="copySummaryBtn" class="btn btn--ghost">
             Copiar Resumen
