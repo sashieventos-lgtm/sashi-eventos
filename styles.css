@@ -1698,6 +1698,34 @@ dialog.modal--lightbox {
   line-height: 1.7;
 }
 
+.footer-socials {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-dark-strong);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+  transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
+}
+
+.social-link:hover {
+  border-color: var(--accent-champagne);
+  color: var(--accent-champagne);
+  background: var(--accent-champagne-dim);
+}
+
 .footer-heading {
   font-size: 0.7rem;
   font-weight: 600;

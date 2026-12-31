@@ -5,9 +5,13 @@
 
 const SASHI_CONFIG = {
   brandName: 'Sashi Eventos',
-  whatsappNumber: '593900000000', // Reemplazar con tu número real en formato 5939XXXXXXXX
-  whatsappDisplay: '+593 9X XXX XXXX',
-  email: 'contacto@sashieventos.com', // Reemplazar con tu correo real de recepción
+  whatsappNumber: '593987914068',
+  whatsappDisplay: '+593 98 791 4068',
+  whatsappDirectUrl: 'https://wa.me/message/IRU5TRRWJP7SH1',
+  email: 'sashieventos@gmail.com',
+  schedule: 'Lunes a Viernes · 9:00 – 17:00',
+  instagramUrl: 'https://www.instagram.com/sashi.eventos/',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61566386039326&locale=es_LA',
 };
 
 const SERVICE_INFO = {
@@ -48,16 +52,28 @@ document.addEventListener('DOMContentLoaded', () => {
   const yearEl = document.getElementById('currentYear');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // Sincronizar datos de contacto configurables en el footer
+  // Sincronizar datos reales de contacto y redes en el footer
   const footerEmail = document.getElementById('footerEmail');
   const footerWa = document.getElementById('footerWhatsapp');
+  const footerSchedule = document.getElementById('footerSchedule');
+  const footerIg = document.getElementById('footerInstagram');
+  const footerFb = document.getElementById('footerFacebook');
   if (footerEmail) {
     footerEmail.href = `mailto:${SASHI_CONFIG.email}`;
     footerEmail.textContent = SASHI_CONFIG.email;
   }
   if (footerWa) {
-    footerWa.href = `https://wa.me/${SASHI_CONFIG.whatsappNumber}`;
+    footerWa.href = SASHI_CONFIG.whatsappDirectUrl;
     footerWa.textContent = `WhatsApp: ${SASHI_CONFIG.whatsappDisplay}`;
+  }
+  if (footerSchedule) {
+    footerSchedule.textContent = SASHI_CONFIG.schedule;
+  }
+  if (footerIg) {
+    footerIg.href = SASHI_CONFIG.instagramUrl;
+  }
+  if (footerFb) {
+    footerFb.href = SASHI_CONFIG.facebookUrl;
   }
 
   /* ------------------------------------------------------------------------
