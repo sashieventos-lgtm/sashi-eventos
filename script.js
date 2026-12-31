@@ -13,26 +13,16 @@ const SASHI_CONFIG = {
   schedule: 'Lunes a Viernes · 9:00 – 17:00',
   instagramUrl: 'https://www.instagram.com/sashi.eventos/',
   facebookUrl: 'https://www.facebook.com/profile.php?id=61566386039326&locale=es_LA',
-  // Etiqueta de Google activa en <head> (GTM-KFPM367R)
-  googleTagId: 'GTM-KFPM367R',
-  // Opcional: si deseas añadir un ID de medición directo G-... en el futuro
-  gaMeasurementId: '',
+  // Etiqueta GA4 activa directamente en <head>
+  googleTagId: 'G-3RRK9HXKFN',
+  gaMeasurementId: 'G-3RRK9HXKFN',
 };
 
-/* Google Analytics / Google Tag (usa la etiqueta única cargada en <head>) */
-const initAnalytics = () => {
-  const gId = (SASHI_CONFIG.gaMeasurementId || '').trim();
-  if (/^G-[A-Z0-9]+$/i.test(gId) && typeof window.gtag === 'function') {
-    window.gtag('config', gId, { send_page_view: true });
-  }
-};
-
+/* Google Analytics 4 (usa la etiqueta única cargada en <head>) */
 const trackEvent = (eventName, params = {}) => {
   if (typeof window.gtag !== 'function') return;
   window.gtag('event', eventName, params);
 };
-
-initAnalytics();
 
 const SERVICE_INFO = {
   locales: {
