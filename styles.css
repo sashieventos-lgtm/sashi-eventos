@@ -1731,28 +1731,32 @@ dialog.modal--lightbox {
   background: rgba(10, 10, 12, 0.96);
 }
 
+dialog.modal--lightbox .modal-scroll {
+  padding: clamp(1rem, 2.5vw, 1.5rem) clamp(1.25rem, 3vw, 2rem);
+}
+
 .lightbox-img {
   width: 100%;
-  max-height: 70svh;
+  max-height: 58svh;
   object-fit: contain;
   background: #08080a;
   border-radius: var(--radius-sm);
 }
 
 .lightbox-caption {
-  margin-top: 1rem;
+  margin-top: 0.85rem;
   text-align: center;
 }
 
 .lightbox-caption h4 {
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 500;
 }
 
 .lightbox-caption p {
-  font-size: 0.85rem;
+  font-size: 0.83rem;
   color: var(--ink-light-muted);
-  margin-top: 0.25rem;
+  margin-top: 0.2rem;
 }
 
 .lightbox-toolbar {
@@ -1760,7 +1764,7 @@ dialog.modal--lightbox {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.65rem;
 }
 
 .lightbox-counter {
@@ -1776,7 +1780,7 @@ dialog.modal--lightbox {
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  margin-top: 1.25rem;
+  margin-top: 0.95rem;
 }
 
 /* ==========================================================================
