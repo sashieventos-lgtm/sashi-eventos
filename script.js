@@ -533,11 +533,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Envío automático al correo sashieventos@gmail.com mediante FormSubmit (gratis, sin backend)
     if (SASHI_CONFIG.formSubmitEndpoint) {
-      const payload = {
+      const fields = {
         _subject: rawSubject,
         _template: 'table',
         _captcha: 'false',
         _replyto: correo,
+        email: correo,
         Paquete: paquete,
         'Tipo de evento': tipoEvento,
         Fecha: fechaEvento,
@@ -549,19 +550,55 @@ document.addEventListener('DOMContentLoaded', () => {
         Correo: correo,
       };
       if (paquete === 'Todo Incluido') {
-        payload['Estilo / Temática'] = estilo || 'No especificado';
-        payload['¿Requiere alquiler de local?'] = requiereLocal;
-        payload['¿Requiere decoración de ambiente?'] = requiereDecoracion;
+        fields['Estilo / Temática'] = estilo || 'No especificado';
+        fields['¿Requiere alquiler de local?'] = requiereLocal;
+        fields['¿Requiere decoración de ambiente?'] = requiereDecoracion;
       }
-      if (comentarios) payload['Requerimientos adicionales'] = comentarios;
+      if (comentarios) fields['Requerimientos adicionales'] = comentarios;
+
+      // Usar FormData evita preflight CORS OPTIONS que bloquea application/json
+      const fd = new FormData();
+      Object.entries(fields).forEach(([k, v]) => fd.append(k, v));
+
+      const submitViaHiddenIframe = () => {
+        const directUrl = SASHI_CONFIG.formSubmitEndpoint.replace('/ajax/', '/');
+        let iframe = document.getElementById('sashiMailIframe');
+        if (!iframe) {
+          iframe = document.createElement('iframe');
+          iframe.id = 'sashiMailIframe';
+          iframe.name = 'sashiMailIframe';
+          iframe.hidden = true;
+          iframe.setAttribute('aria-hidden', 'true');
+          document.body.appendChild(iframe);
+        }
+        const tempForm = document.createElement('form');
+        tempForm.method = 'POST';
+        tempForm.action = directUrl;
+        tempForm.target = 'sashiMailIframe';
+        tempForm.acceptCharset = 'UTF-8';
+        tempForm.style.display = 'none';
+        Object.entries(fields).forEach(([k, v]) => {
+          const inp = document.createElement('input');
+          inp.type = 'hidden';
+          inp.name = k;
+          inp.value = String(v);
+          tempForm.appendChild(inp);
+        });
+        document.body.appendChild(tempForm);
+        tempForm.submit();
+        tempForm.remove();
+        setEmailStatus(
+          `✓ Solicitud enviada hacia ${SASHI_CONFIG.email} (si es la primera vez, revisa la bandeja o Spam para confirmar FormSubmit). Ahora toca «Abrir WhatsApp y Enviar ahora».`,
+          'is-sent'
+        );
+      };
 
       fetch(SASHI_CONFIG.formSubmitEndpoint, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify(payload),
+        body: fd,
         keepalive: true,
       })
         .then(async (res) => {
@@ -571,14 +608,23 @@ document.addEventListener('DOMContentLoaded', () => {
           } catch {
             body = {};
           }
+          const msg = String(body.message || '');
           if (res.ok && body.success !== 'false' && body.success !== false) {
-            setEmailStatus(`✓ Copia enviada automáticamente a ${SASHI_CONFIG.email}. Ahora toca el botón de WhatsApp para respuesta inmediata.`, 'is-sent');
+            setEmailStatus(
+              `✓ Copia enviada automáticamente a ${SASHI_CONFIG.email}. Ahora toca el botón de WhatsApp para respuesta inmediata.`,
+              'is-sent'
+            );
+          } else if (/activat|confirm/i.test(msg)) {
+            setEmailStatus(
+              `Falta un clic único de activación: revisa ${SASHI_CONFIG.email} (también Spam) y pulsa «Activate Form» en el correo de FormSubmit. Mientras tanto, toca «Abrir WhatsApp».`,
+              'is-fallback'
+            );
           } else {
-            setEmailStatus(`No pudimos confirmar el envío automático al correo. Usa «Abrir WhatsApp» o «Enviar por Correo (respaldo)».`, 'is-fallback');
+            submitViaHiddenIframe();
           }
         })
         .catch(() => {
-          setEmailStatus(`No pudimos conectar con el servicio de correo. Usa «Abrir WhatsApp» o «Enviar por Correo (respaldo)».`, 'is-fallback');
+          submitViaHiddenIframe();
         });
     }
   });
