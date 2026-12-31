@@ -210,17 +210,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const filterBtns = document.querySelectorAll('[data-menu-filter]');
   const dishCards = document.querySelectorAll('#menuGrid .dish-card');
 
+  const applyMenuFilter = (cat) => {
+    filterBtns.forEach((b) => {
+      const active = b.dataset.menuFilter === cat;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    dishCards.forEach((card) => {
+      card.hidden = cat !== 'todos' && card.dataset.category !== cat;
+    });
+  };
+
   filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => applyMenuFilter(btn.dataset.menuFilter));
+  });
+
+  document.querySelectorAll('[data-open-menu-filter]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const cat = btn.dataset.menuFilter;
-      filterBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-      dishCards.forEach((card) => {
-        card.hidden = cat !== 'todos' && card.dataset.category !== cat;
-      });
+      applyMenuFilter(btn.dataset.openMenuFilter || 'todos');
+      showView('menu');
     });
   });
 
@@ -243,20 +251,58 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* Lightbox del Menú */
+  /* Lightbox del Menú y Catálogo Oficial (con navegación ← / →) */
   const lightboxModal = document.getElementById('lightboxModal');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxTitle = document.getElementById('lightboxTitle');
   const lightboxDesc = document.getElementById('lightboxDesc');
+  const lightboxCounter = document.getElementById('lightboxCounter');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
+
+  let activeLightboxList = [];
+  let activeLightboxIndex = 0;
+
+  const renderLightboxItem = () => {
+    const trigger = activeLightboxList[activeLightboxIndex];
+    if (!trigger) return;
+    lightboxImg.src = trigger.dataset.lightbox;
+    lightboxImg.alt = trigger.dataset.captionTitle || '';
+    lightboxTitle.textContent = trigger.dataset.captionTitle || '';
+    lightboxDesc.textContent = trigger.dataset.captionDesc || '';
+    if (lightboxCounter) {
+      lightboxCounter.textContent = `${activeLightboxIndex + 1} / ${activeLightboxList.length}`;
+    }
+    const single = activeLightboxList.length <= 1;
+    if (lightboxPrev) lightboxPrev.hidden = single;
+    if (lightboxNext) lightboxNext.hidden = single;
+  };
+
+  const stepLightbox = (delta) => {
+    if (activeLightboxList.length <= 1) return;
+    activeLightboxIndex =
+      (activeLightboxIndex + delta + activeLightboxList.length) % activeLightboxList.length;
+    renderLightboxItem();
+  };
 
   document.querySelectorAll('[data-lightbox]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
-      lightboxImg.src = trigger.dataset.lightbox;
-      lightboxImg.alt = trigger.dataset.captionTitle || '';
-      lightboxTitle.textContent = trigger.dataset.captionTitle || '';
-      lightboxDesc.textContent = trigger.dataset.captionDesc || '';
+      activeLightboxList = Array.from(document.querySelectorAll('#menuGrid .dish-card:not([hidden]) [data-lightbox]'));
+      const found = activeLightboxList.indexOf(trigger);
+      activeLightboxIndex = found >= 0 ? found : 0;
+      if (!activeLightboxList.length) activeLightboxList = [trigger];
+      renderLightboxItem();
       lightboxModal.showModal();
     });
+  });
+
+  if (lightboxPrev) lightboxPrev.addEventListener('click', () => stepLightbox(-1));
+  if (lightboxNext) lightboxNext.addEventListener('click', () => stepLightbox(1));
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightboxModal.open) return;
+    if (e.key === 'ArrowLeft') stepLightbox(-1);
+    if (e.key === 'ArrowRight') stepLightbox(1);
   });
 
   /* Modal informativo (Locales / Mobiliario) */

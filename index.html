@@ -245,7 +245,7 @@
           <div class="complements-list">
             <span>Montaje &amp; Desmontaje</span>
             <span>Decoración de Ambiente</span>
-            <span>Bocaditos Finos</span>
+            <button type="button" class="complement-btn" data-open-menu-filter="dulce">Bocaditos Dulce &amp; Sal</button>
             <span>DJ &amp; Sonido</span>
             <span>Maestro de Ceremonias</span>
           </div>
@@ -455,30 +455,193 @@
         Volver a Inicio
       </button>
 
-      <span class="eyebrow">Buffet &amp; Catering</span>
+      <span class="eyebrow">Buffet, Catering &amp; Bocaditos</span>
       <h2 class="section-title">
-        Carta de <strong>Arroces y Platillos</strong>
+        Menú y <strong>Catálogo Oficial</strong>
       </h2>
       <p class="section-lead">
-        Fotografía referencial de nuestra propuesta gastronómica para recepciones
-        y banquetes en Guayaquil. Los menús se personalizan según tu paquete y
-        número de invitados.
+        Explora nuestra carta de arroces, platos fuertes y el catálogo real de
+        <strong>Bocaditos de Dulce y Sal</strong> de Sashi Eventos. Toca
+        cualquier lámina para verla en pantalla completa.
       </p>
 
-      <div class="menu-filters" role="tablist" aria-label="Filtrar categorías del menú">
-        <button type="button" class="filter-btn is-active" data-menu-filter="todos" role="tab" aria-selected="true">Todos</button>
-        <button type="button" class="filter-btn" data-menu-filter="arroces" role="tab" aria-selected="false">Arroces Gourmet</button>
-        <button type="button" class="filter-btn" data-menu-filter="platos" role="tab" aria-selected="false">Platos Fuertes</button>
-        <button type="button" class="filter-btn" data-menu-filter="bocaditos" role="tab" aria-selected="false">Bocaditos Finos</button>
+      <div class="menu-toolbar">
+        <div class="menu-filters" role="tablist" aria-label="Filtrar categorías del menú">
+          <button type="button" class="filter-btn is-active" data-menu-filter="todos" role="tab" aria-selected="true">Todos</button>
+          <button type="button" class="filter-btn" data-menu-filter="dulce" role="tab" aria-selected="false">Bocaditos de Dulce (10)</button>
+          <button type="button" class="filter-btn" data-menu-filter="sal" role="tab" aria-selected="false">Bocaditos de Sal (4)</button>
+          <button type="button" class="filter-btn" data-menu-filter="arroces" role="tab" aria-selected="false">Arroces Gourmet</button>
+          <button type="button" class="filter-btn" data-menu-filter="platos" role="tab" aria-selected="false">Platos Fuertes</button>
+        </div>
+        <a href="assets/Bocaditos_Sashi.pdf" download="Bocaditos_Sashi.pdf" class="btn btn--ghost btn--sm">
+          Descargar Catálogo PDF
+        </a>
       </div>
 
       <div class="menu-grid" id="menuGrid">
+        <!-- BOCADITOS DE DULCE (10 láminas oficiales) -->
+        <article class="dish-card dish-card--catalog" data-category="dulce">
+          <button type="button" class="dish-media" data-lightbox="assets/bocaditos/dulce-01.jpg" data-caption-title="Catálogo de Bocaditos de Dulce" data-caption-desc="Portada oficial de nuestra línea de pastelería fina y bocaditos dulces para eventos en Guayaquil.">
+            <img src="assets/bocaditos/dulce-01.jpg" alt="Portada del Catálogo de Bocaditos de Dulce de Sashi Eventos" loading="lazy" />
+          </button>
+          <div class="dish-body">
+            <span class="dish-cat">Bocaditos de Dulce · 01 / 10</span>
+            <h3 class="dish-title">Catálogo de Bocaditos de Dulce</h3>
+            <p class="dish-desc">Presentación oficial de nuestra línea dulce artesanal disponible bajo pedido para eventos sociales y corporativos.</p>
+          </div>
+        </article>
+
+        <article class="dish-card dish-card--catalog" data-category="dulce">
+          <button type="button" class="dish-media" data-lightbox="assets/bocaditos/dulce-02.jpg" data-caption-title="Mini Tartaletas" data-caption-desc="Crema Pastelera con Durazno · Crema de Chocolate con Frutilla · Crema Pastelera con Limón · Crema Pastelera con Frutilla.">
+            <img src="assets/bocaditos/dulce-02.jpg" alt="Mini Tartaletas dulces: durazno, chocolate con frutilla, limón y frutilla" loading="lazy" />
+          </button>
+          <div class="dish-body">
+            <span class="dish-cat">Bocaditos de Dulce · 02 / 10</span>
+            <h3 class="dish-title">Mini Tartaletas</h3>
+            <p class="dish-desc">Crema Pastelera con Durazno, Chocolate con Frutilla, Pastelera con Limón y Pastelera con Frutilla.</p>
+          </div>
+        </article>
+
+        <article class="dish-card dish-card--catalog" data-category="dulce">
+          <button type="button" class="dish-media" data-lightbox="assets/bocaditos/dulce-03.jpg" data-caption-title="Craquelin, Volcancitos y Brazo Gitano" data-caption-desc="Mini Craquelin de Manjar · Craquelin de Chocolate · Mini Volcancito Dulce de Leche · Mini Brazo Gitano · Mini Volcancito de Chocolate.">
+            <img src="assets/bocaditos/dulce-03.jpg" alt="Mini Craquelin de manjar y chocolate, Mini Volcancitos y Mini Brazo Gitano" loading="lazy" />
+          </button>
+          <div class="dish-body">
+            <span class="dish-cat">Bocaditos de Dulce · 03 / 10</span>
+            <h3 class="dish-title">Craquelin, Volcancitos y Brazo Gitano</h3>
+            <p class="dish-desc">Mini Craquelin de Manjar y de Chocolate, Mini Volcancitos de Dulce de Leche y Chocolate, y Mini Brazo Gitano.</p>
+          </div>
+        </article>
+
+        <article class="dish-card dish-card--catalog" data-category="dulce">
+          <button type="button" class="dish-media" data-lightbox="assets/bocaditos/dulce-04.jpg" data-caption-title="Mini Cheesecake" data-caption-desc="Mini Cheesecake de Frutilla · Mini Cheesecake de Oreo · Mini Cheesecake de Mora.">
+            <img src="assets/bocaditos/dulce-04.jpg" alt="Mini Cheesecake de frutilla, Oreo y mora" loading="lazy" />
+          </button>
+          <div class="dish-body">
+            <span class="dish-cat">Bocaditos de Dulce · 04 / 10</span>
+            <h3 class="dish-title">Mini Cheesecake</h3>
+            <p class="dish-desc">Variedades disponibles: Frutilla, Oreo y Mora en presentación individual de bocado.</p>
+          </div>
+        </article>
+
+        <article class="dish-card dish-card--catalog" data-category="dulce">
+          <button type="button" class="dish-media" data-lightbox="assets/bocaditos/dulce-05.jpg" data-caption-title="Brownie, Borrachito y Mini Pireneo" data-caption-desc="Mini Brownie Merengue Gold · Borrachito · Volteado de Piña · Mini Brazo Gitano de Crema · Mini Pireneo.">
+            <img src="assets/bocaditos/dulce-05.jpg" alt="Mini Brownie Merengue Gold, Borrachito, Volteado de Piña, Mini Brazo Gitano de Crema y Mini Pireneo" loading="lazy" />
+          </button>
+          <div class="dish-body">
+            <span class="dish-cat">Bocaditos de Dulce · 05 / 10</span>
+            <h3 class="dish-title">Brownie, Borrachito y Mini Pireneo</h3>
+            <p class="dish-desc">Mini Brownie Merengue Gold, Borrachito, Volteado de Piña, Mini Brazo Gitano de Crema y Mini Pireneo.</p>
+          </div>
+        </article>
+
+        <article class="dish-card dish-card--catalog" data-category="dulce">
+          <button type="button" class="dish-media" data-lightbox="assets/bocaditos/dulce-06.jpg" data-caption-title="Rayitos de Gala" data-caption-desc="Rayito Selva Negra · Rayito de Coco · Rayito de Avellana · Rayito de Café · Rayito de Higo y Nuez.">
+            <img src="assets/bocaditos/dulce-06.jpg" alt="Rayito Selva Negra, de Coco, de Avellana, de Café y de Higo y Nuez" loading="lazy" />
+          </button>
+          <div class="dish-body">
+            <span class="dish-cat">Bocaditos de Dulce · 06 / 10</span>
+            <h3 class="dish-title">Rayitos de Gala</h3>
+            <p class="dish-desc">Selva Negra, Coco, Avellana, Café e Higo y Nuez — ideales para mesas dulces de boda y gala.</p>
+          </div>
+        </article>
+
+        <article class="dish-card dish-card--catalog" data-category="dulce">
+          <button type="button" class="dish-media" data-lightbox="assets/bocaditos/dulce-07.jpg" data-caption-title="Guargüeros, Cakes y Fudge" data-caption-desc="Guarguero de Crema Pastelera · Guarguero de Manjar · Cake de Zanahoria · Budín Inglés · Negrito Fudge.">
+            <img src="assets/bocaditos/dulce-07.jpg" alt="Guarguero de crema pastelera y manjar, Cake de Zanahoria, Budín Inglés y Negrito Fudge" loading="lazy" />
+          </button>
+          <div class="dish-body">
+            <span class="dish-cat">Bocaditos de Dulce · 07 / 10</span>
+            <h3 class="dish-title">Guargüeros, Cakes y Fudge</h3>
+            <p class="dish-desc">Guarguero de Crema Pastelera y de Manjar, Cake de Zanahoria, Budín Inglés y Negrito Fudge.</p>
+          </div>
+        </article>
+
+        <article class="dish-card dish-card--catalog" data-category="dulce">
+          <button type="button" class="dish-media" data-lightbox="assets/bocaditos/dulce-08.jpg" data-caption-title="Trufas Finas" data-caption-desc="Trufa de Chocolate Blanco · Trufa de Choco Nuez · Trufa de Chocolate Negro.">
+            <img src="assets/bocaditos/dulce-08.jpg" alt="Trufas de chocolate blanco, choco nuez y chocolate negro" loading="lazy" />
+          </button>
+          <div class="dish-body">
+            <span class="dish-cat">Bocaditos de Dulce · 08 / 10</span>
+            <h3 class="dish-title">Trufas Finas</h3>
+            <p class="dish-desc">Trufa de Chocolate Blanco, Trufa de Choco Nuez y Trufa de Chocolate Negro.</p>
+          </div>
+        </article>
+
+        <article class="dish-card dish-card--catalog" data-category="dulce">
+          <button type="button" class="dish-media" data-lightbox="assets/bocaditos/dulce-09.jpg" data-caption-title="Mosaico, Tartaleta y Caracolitos" data-caption-desc="Mosaico · Tartaleta de Manzana · Cake de Banano · Caracolitos.">
+            <img src="assets/bocaditos/dulce-09.jpg" alt="Mosaico, Tartaleta de Manzana, Cake de Banano y Caracolitos" loading="lazy" />
+          </button>
+          <div class="dish-body">
+            <span class="dish-cat">Bocaditos de Dulce · 09 / 10</span>
+            <h3 class="dish-title">Mosaico, Tartaleta y Caracolitos</h3>
+            <p class="dish-desc">Clásicos irresistibles: Mosaico, Tartaleta de Manzana, Cake de Banano y Caracolitos rellenos.</p>
+          </div>
+        </article>
+
+        <article class="dish-card dish-card--catalog" data-category="dulce">
+          <button type="button" class="dish-media" data-lightbox="assets/bocaditos/dulce-10.jpg" data-caption-title="Platitos y Bandejas Surtidas" data-caption-desc="Mini Cupcakes x12 · Suspiros de Colores · Bandeja Surtida Pequeña · Bandeja Surtida Grande.">
+            <img src="assets/bocaditos/dulce-10.jpg" alt="Mini Cupcakes x12, Suspiros de Colores, Bandeja Surtida Pequeña y Grande" loading="lazy" />
+          </button>
+          <div class="dish-body">
+            <span class="dish-cat">Bocaditos de Dulce · 10 / 10</span>
+            <h3 class="dish-title">Platitos y Bandejas Surtidas</h3>
+            <p class="dish-desc">Mini Cupcakes x12, Suspiros de Colores, Bandeja Surtida Pequeña y Bandeja Surtida Grande.</p>
+          </div>
+        </article>
+
+        <!-- BOCADITOS DE SAL (4 láminas oficiales) -->
+        <article class="dish-card dish-card--catalog" data-category="sal">
+          <button type="button" class="dish-media" data-lightbox="assets/bocaditos/sal-01.jpg" data-caption-title="Catálogo de Bocaditos de Sal" data-caption-desc="Portada oficial de nuestra línea salada para recepciones, cócteles y eventos corporativos.">
+            <img src="assets/bocaditos/sal-01.jpg" alt="Portada del Catálogo de Bocaditos de Sal de Sashi Eventos" loading="lazy" />
+          </button>
+          <div class="dish-body">
+            <span class="dish-cat">Bocaditos de Sal · 01 / 04</span>
+            <h3 class="dish-title">Catálogo de Bocaditos de Sal</h3>
+            <p class="dish-desc">Opciones recién horneadas para recepciones sociales, lanzamientos y celebraciones familiares.</p>
+          </div>
+        </article>
+
+        <article class="dish-card dish-card--catalog" data-category="sal">
+          <button type="button" class="dish-media" data-lightbox="assets/bocaditos/sal-02.jpg" data-caption-title="Bolitas, Quiches y Sándwiches" data-caption-desc="Bolitas de Carne · Bolitas de Queso · Tartaleta de Jamón y Queso · Mini Sándwich de Jamón y Queso · Mini Quiche de Jamón y Queso.">
+            <img src="assets/bocaditos/sal-02.jpg" alt="Bolitas de carne y queso, tartaleta, mini sándwich y mini quiche de jamón y queso" loading="lazy" />
+          </button>
+          <div class="dish-body">
+            <span class="dish-cat">Bocaditos de Sal · 02 / 04</span>
+            <h3 class="dish-title">Bolitas, Quiches y Sándwiches</h3>
+            <p class="dish-desc">Bolitas de Carne y de Queso, Tartaleta, Mini Sándwich y Mini Quiche de Jamón y Queso.</p>
+          </div>
+        </article>
+
+        <article class="dish-card dish-card--catalog" data-category="sal">
+          <button type="button" class="dish-media" data-lightbox="assets/bocaditos/sal-03.jpg" data-caption-title="Pastelitos Horneados" data-caption-desc="Pastelito de Carne · Pastelito de Pollo · Pastelito de Chorizo.">
+            <img src="assets/bocaditos/sal-03.jpg" alt="Pastelito de carne, de pollo y de chorizo" loading="lazy" />
+          </button>
+          <div class="dish-body">
+            <span class="dish-cat">Bocaditos de Sal · 03 / 04</span>
+            <h3 class="dish-title">Pastelitos Horneados</h3>
+            <p class="dish-desc">Clásicos hojaldrados disponibles en tres rellenos: Carne, Pollo y Chorizo.</p>
+          </div>
+        </article>
+
+        <article class="dish-card dish-card--catalog" data-category="sal">
+          <button type="button" class="dish-media" data-lightbox="assets/bocaditos/sal-04.jpg" data-caption-title="Bocados de Recepción" data-caption-desc="Mini Hamburguesas · Tartaletas de Pollo · Mini Sándwich de Huevo y Tocino · Mini Hot Dog · Volován Pizzette.">
+            <img src="assets/bocaditos/sal-04.jpg" alt="Mini hamburguesas, tartaletas de pollo, mini sándwich de huevo y tocino, mini hot dog y volován pizzette" loading="lazy" />
+          </button>
+          <div class="dish-body">
+            <span class="dish-cat">Bocaditos de Sal · 04 / 04</span>
+            <h3 class="dish-title">Bocados de Recepción</h3>
+            <p class="dish-desc">Mini Hamburguesas, Tartaletas de Pollo, Mini Sándwich de Huevo y Tocino, Mini Hot Dog y Volován Pizzette.</p>
+          </div>
+        </article>
+
+        <!-- ARROCES & PLATOS FUERTES (Imágenes referenciales) -->
         <article class="dish-card" data-category="arroces">
-          <button type="button" class="dish-media" data-lightbox="assets/service-buffet.jpg" data-caption-title="Arroz con Mariscos Gourmet" data-caption-desc="Camarones, pesca del día, pulpo sellado, láminas de maduro caramelizado y aceite de hierbas finas.">
+          <button type="button" class="dish-media" data-lightbox="assets/service-buffet.jpg" data-caption-title="Arroz con Mariscos Gourmet" data-caption-desc="Camarones, pesca del día, pulpo sellado, láminas de maduro caramelizado y aceite de hierbas finas (foto referencial).">
             <img src="assets/service-buffet.jpg" alt="Arroz con mariscos gourmet emplatado en cerámica negra mate" loading="lazy" />
           </button>
           <div class="dish-body">
-            <span class="dish-cat">Arroz Gourmet</span>
+            <span class="dish-cat">Arroz Gourmet · Referencial</span>
             <h3 class="dish-title">Arroz con Mariscos Gourmet</h3>
             <p class="dish-desc">
               Preparación insignia con camarones sellados, pulpo tierno, pesca
@@ -488,11 +651,11 @@
         </article>
 
         <article class="dish-card" data-category="arroces">
-          <button type="button" class="dish-media" data-lightbox="assets/menu-arroz-gourmet.jpg" data-caption-title="Arroz al Azafrán y Almendras" data-caption-desc="Grano largo infusionado con hebras de azafrán, cebolla caramelizada, almendras fileteadas tostadas y aceite verde.">
+          <button type="button" class="dish-media" data-lightbox="assets/menu-arroz-gourmet.jpg" data-caption-title="Arroz al Azafrán y Almendras" data-caption-desc="Grano largo infusionado con hebras de azafrán, cebolla caramelizada, almendras fileteadas tostadas y aceite verde (foto referencial).">
             <img src="assets/menu-arroz-gourmet.jpg" alt="Arroz al azafrán con almendras tostadas y cebolla caramelizada" loading="lazy" />
           </button>
           <div class="dish-body">
-            <span class="dish-cat">Arroz Gourmet</span>
+            <span class="dish-cat">Arroz Gourmet · Referencial</span>
             <h3 class="dish-title">Arroz al Azafrán y Almendras</h3>
             <p class="dish-desc">
               Acompañamiento ideal para bodas y cenas de gala: grano suelto al
@@ -502,11 +665,11 @@
         </article>
 
         <article class="dish-card" data-category="platos">
-          <button type="button" class="dish-media" data-lightbox="assets/menu-plato-fuerte.jpg" data-caption-title="Medallón de Lomo al Vino Tinto" data-caption-desc="Corte sellado al punto con reducción de vino tinto, puré sedoso de chirivía o papa y vegetales glaseados.">
+          <button type="button" class="dish-media" data-lightbox="assets/menu-plato-fuerte.jpg" data-caption-title="Medallón de Lomo al Vino Tinto" data-caption-desc="Corte sellado al punto con reducción de vino tinto, puré sedoso de chirivía o papa y vegetales glaseados (foto referencial).">
             <img src="assets/menu-plato-fuerte.jpg" alt="Medallón de lomo con reducción de vino tinto y vegetales glaseados" loading="lazy" />
           </button>
           <div class="dish-body">
-            <span class="dish-cat">Plato Fuerte</span>
+            <span class="dish-cat">Plato Fuerte · Referencial</span>
             <h3 class="dish-title">Medallón de Lomo al Vino Tinto</h3>
             <p class="dish-desc">
               Presentación de banquete servida sobre vajilla artesanal mate con
@@ -514,30 +677,21 @@
             </p>
           </div>
         </article>
-
-        <article class="dish-card" data-category="bocaditos">
-          <button type="button" class="dish-media" data-lightbox="assets/menu-bocaditos.jpg" data-caption-title="Selección de Bocaditos Finos" data-caption-desc="Bandeja minimalista de canapés gourmet salados y de coctelería montados sobre pizarra negra.">
-            <img src="assets/menu-bocaditos.jpg" alt="Selección de bocaditos finos y canapés sobre bandeja de basalto" loading="lazy" />
-          </button>
-          <div class="dish-body">
-            <span class="dish-cat">Coctelería &amp; Bocaditos</span>
-            <h3 class="dish-title">Selección de Bocaditos Finos</h3>
-            <p class="dish-desc">
-              Bocados de bienvenida para recepciones sociales y lanzamientos
-              corporativos con presentación geométrica de alto impacto visual.
-            </p>
-          </div>
-        </article>
       </div>
 
       <div class="menu-cta-bar">
         <div>
-          <h3>¿Deseas armar un menú para tu evento?</h3>
-          <p>Envíanos tu fecha y número de invitados para recibir opciones personalizadas.</p>
+          <h3>¿Deseas cotizar bocaditos o armar tu buffet?</h3>
+          <p>Envíanos tu fecha y número de invitados para recibir una propuesta personalizada.</p>
         </div>
-        <button type="button" class="btn btn--champagne" data-open-quote data-package="Servicio Individual">
-          Cotizar Buffet
-        </button>
+        <div class="menu-cta-actions">
+          <a href="assets/Bocaditos_Sashi.pdf" download="Bocaditos_Sashi.pdf" class="btn btn--ghost">
+            Descargar PDF
+          </a>
+          <button type="button" class="btn btn--champagne" data-open-quote data-package="Servicio Individual">
+            Cotizar Ahora
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -811,10 +965,11 @@
     </div>
   </dialog>
 
-  <!-- MODAL LIGHTBOX PARA FOTOS DEL MENÚ -->
-  <dialog class="modal modal--lightbox" id="lightboxModal" aria-label="Vista ampliada del platillo">
+  <!-- MODAL LIGHTBOX PARA FOTOS DEL MENÚ Y CATÁLOGO -->
+  <dialog class="modal modal--lightbox" id="lightboxModal" aria-label="Vista ampliada de la lámina">
     <div class="modal-scroll">
-      <div style="display: flex; justify-content: flex-end; margin-bottom: 0.75rem;">
+      <div class="lightbox-toolbar">
+        <span class="lightbox-counter" id="lightboxCounter">1 / 1</span>
         <button type="button" class="modal-close" data-close-dialog="lightboxModal" aria-label="Cerrar imagen">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <path d="M6 6l12 12M18 6L6 18" />
@@ -825,6 +980,14 @@
       <div class="lightbox-caption">
         <h4 id="lightboxTitle"></h4>
         <p id="lightboxDesc"></p>
+      </div>
+      <div class="lightbox-nav">
+        <button type="button" class="btn btn--ghost btn--sm" id="lightboxPrev" aria-label="Lámina anterior">
+          ← Anterior
+        </button>
+        <button type="button" class="btn btn--ghost btn--sm" id="lightboxNext" aria-label="Siguiente lámina">
+          Siguiente →
+        </button>
       </div>
     </div>
   </dialog>
